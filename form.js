@@ -6,6 +6,7 @@ form.addEventListener("submit", function(event) {
   const fname = document.getElementById("fname").value;
   const lname = document.getElementById("lname").value;
   const email = document.getElementById("email").value;
+  const phone = document.getElementById("phone").value;
   if(fname === "") {
     alert("Please enter your first name");
     return;
@@ -16,6 +17,21 @@ form.addEventListener("submit", function(event) {
   }
   if(email === "") {
     alert("Please enter your email");
+    return;
+  }
+  if(phone === "") {
+    alert("Please enter your phone number");
+    return;
+  }
+
+  if(phone.length !== 10) {
+    alert("Phone number must be 10 digits long");
+    return;
+  }
+
+
+  if(!/^\d+$/.test(phone)) {
+    alert("Phone number must contain only numbers");
     return;
   }
 
